@@ -85,11 +85,9 @@ PwmDriver::PwmDriver(std::string name) : Node(name)
     this->get_parameter("thruster_direction", m_thruster_direction);
 
     //led params
-    std::vector<long int> m_led_ch_list;
     std::vector<std::string> m_led_topic_list;
     std::vector<long int> m_led_min_us;
     std::vector<long int> m_led_max_us;
-    std::vector<long int> m_led_init_us;
 
     this->declare_parameter("led_ch_list", m_led_ch_list);
     this->get_parameter("led_ch_list", m_led_ch_list);
@@ -234,6 +232,16 @@ void PwmDriver::onShutdown()
         t.channel = m_thruster_ch_list[i];
         pca.set_pwm_ms(t.channel, m_thruster_init_us[i] / 1000.0 + m_pwm_ms_bias);
     }
+
+    for (int i = 0; i < m_led_ch_list.size(); i++)
+    {
+        led_t t;
+        t.index = i;
+        t.channel = m_led_ch_list[i];
+        pca.set_pwm_ms(t.channel, m_led_init_us[i]/1000.0 + m_pwm_ms_bias);
+
+    }
+
     close(i2c_file_);
 }
 

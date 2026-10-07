@@ -63,8 +63,12 @@ class PwmDriver : public rclcpp::Node
         void f_led_callback(const std_msgs::msg::Float64::SharedPtr msg, int i); 
 
         std::vector<long int> m_thruster_ch_list;
+        std::vector<long int> m_led_ch_list;
+
 
         std::vector<long int> m_thruster_init_us;
+        std::vector<long int> m_led_init_us;
+
 
         bool m_mcu_installed;
 
