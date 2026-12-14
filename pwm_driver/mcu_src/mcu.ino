@@ -33,12 +33,13 @@ void loop() {
 }
 
 void receiveEvent(int howMany) {
-     lastHeartbeatTime = millis(); //Get Time
      char data = Wire.read(); // receive byte as a character
      if (data == 'H')
      {
         digitalWrite(PB1, LOW);   //Enable the PWM
         pwm_status = 1;     
+        lastHeartbeatTime = millis(); //Get Time
+
         
      }
 }
