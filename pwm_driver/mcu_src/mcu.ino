@@ -51,7 +51,6 @@ void loop() {
 }
 
 void receiveEvent(int howMany) {
-  char data = Wire.read(); // receive byte as a character
   while (Wire.available()) 
   {
     if (Wire.read() == 'H') {
